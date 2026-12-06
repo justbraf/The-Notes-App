@@ -19,18 +19,19 @@ const AddNote = ({ notes, setNotes }: { notes: Note[] | [], setNotes: React.Disp
     }
 
     return (
-        <div className="flex flex-col gap-4 w-4/5 items-center">
+        <div className="flex flex-col gap-1 w-96 items-center my-4">
             <input
                 value={text}
                 onChange={handleChange}
+                onKeyDown={(e) => { if (e.key === "Enter")handleAddNote() }}
                 type="text"
                 placeholder="Add a Note"
-                className="mt-4 border-2 border-gray-300 rounded-md py-1 px-2 w-full"
+                className="border-2 border-gray-300 rounded-md py-1 px-2 w-full"
             />
             <button
                 type="button"
                 onClick={handleAddNote}
-                className="bg-blue-500 text-white py-1 px-2 cursor-pointer rounded-md"
+                className="bg-blue-500 text-white w-full py-1 px-2 cursor-pointer rounded-md"
             >Add Note</button>
         </div>
     )

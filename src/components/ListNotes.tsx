@@ -20,9 +20,16 @@ const ListNotes = ({ notes, setNotes }: { notes: Note[] | [], setNotes: React.Di
     return (
         <div>
             {notes.map(note =>
-                <div key={note.id}>
-                    {note.text}
-                    <DeleteNote id={note.id} notes={notes} setNotes={setNotes} />
+                <div
+                    key={note.id}
+                    className="flex w-96 justify-between items-center bg-slate-200 p-2 m-2 rounded-lg"
+                >
+                    <div>
+                        {note.text}
+                    </div>
+                    <div>
+                        <DeleteNote id={note.id} notes={notes} setNotes={setNotes} />
+                    </div>
                 </div>
             )}
         </div>
